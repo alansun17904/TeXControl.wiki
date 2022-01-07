@@ -1,2 +1,42 @@
 This page provides a good introduction to the TeXControl CLI. Follow the installation guide on our [README.md](https://github.com/alansun17904/TeXControl) first for an installation guide.
 
+# Prerequisites
+Here, we define some of the basic vocabulary used throughout the rest of the guide. 
+- *Project*: a large LaTeX project composed of many independent components (a collection of notes, chapters of a book, etc.). 
+- *Chapter*: a subdirectory in the project directory that represents an independent TeX compilable. Its static and `sty` files are self-contained. 
+- *Tag*: a label for a chapter that groups it with other chapters. A chapter can have many tags, and tags can be shared among many chapters.
+- *Linking*: conditionally connecting chapters together based on their tags to make an aggregate `.tex` file.
+
+# Creating a new project
+A project can be created by simply running the following command:
+```bash
+txctrl project [project name]
+```
+This command will create a directory with `[project name]`. It will also create two subdirectories: `main` and `templates`. The former is used to store the resulting linked main TeX project. The latter is used to store template TeX files and `sty` files.
+
+The components of each of these subdirectories are explained in the next two subsections. The user should be sure to first descend into the newly-created project before performing any further manipulation on it. Failure to do so may result in undefined behavior. 
+
+## Main
+The main folder will store any result of linking. It will generally have the following structure:
+```
+main
+│   main.tex
+│   main.aux    
+│   main.log
+|   main.pdf
+|   main.synctex.gz
+└───static
+│   │   static1.png
+│   │   static2.jpeg
+│   
+└───stys
+    │   stys1.sty
+    │   stys2.sty
+```
+The `static` file will contain all of the aggregated static files from all of the target compiled chapters. On the other hand, the `stys` subfolder will contain all of the aggregated style files. 
+
+## Templates
+Templates are used to quickly create ready to go TeX chapters. A template is itself a compilable LaTeX file that contains the following:
+- A proper preamble including `\documentclass{...}`
+- Includes all the appropriate `.sty` files necessary.
+- 
