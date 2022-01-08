@@ -63,3 +63,12 @@ An example of a minimal template is shown below:
 
 \end{document}
 ```
+
+At least one template file needs to exist to create chapters. 
+
+# Creating a new chapter
+A new chapter can be created by running the following command:
+```bash
+txctrl create [filename] [title] [template] tags [tags ...]
+```
+This command will create a new directory `filename` that inherits from the template file named `template`. **It should be noted that when the user selects a template, they do not need to specify the `.tex` extension.**
