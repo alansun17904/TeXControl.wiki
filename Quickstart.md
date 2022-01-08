@@ -39,4 +39,27 @@ The `static` file will contain all of the aggregated static files from all of th
 Templates are used to quickly create ready to go TeX chapters. A template is itself a compilable LaTeX file that contains the following:
 - A proper preamble including `\documentclass{...}`
 - Includes all the appropriate `.sty` files necessary.
-- 
+- A title that overviews what the template templates.
+- A document body that may be empty. 
+
+An example of a minimal template is shown below:
+```tex
+% extemplate.tex
+% This is a minimal template.
+
+\documentclass[12pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\title{Example Template 1}
+\author{John Smith}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\end{document}
+```
