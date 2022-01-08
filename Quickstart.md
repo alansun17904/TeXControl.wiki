@@ -71,4 +71,15 @@ A new chapter can be created by running the following command:
 ```bash
 txctrl create [filename] [title] [template] tags [tags ...]
 ```
-This command will create a new directory `filename` that inherits from the template file named `template`. **It should be noted that when the user selects a template, they do not need to specify the `.tex` extension.**
+This command will create a new directory `filename` that inherits from the template file named `template`. **It should be noted that when the user selects a template, they do not need to specify the `.tex` extension.** The newly generated directory will have the following structure:
+```
+[filename]
+│   [filename].tex
+└───static
+│   
+└───stys
+    │   stys1.sty
+```
+The command will also copy all of the style files over to this new directory.
+
+`title` represents the title of the document that will be created. While, `tags` are the tags that will be attached to the newly created chapters. We note that tags need to be space separated. 
